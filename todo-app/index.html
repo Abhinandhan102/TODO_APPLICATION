@@ -211,6 +211,158 @@
       </div>
     </footer>
 
-    <script src="src/app.js"></script>
+    <script>
+      const STORAGE_KEY = 'doit-todos';
+      let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      let currentFilter = 'all';
+
+      const todoInput = document.getElementById('todoInput');
+      const addBtn = document.getElementById('addBtn');
+      const todoList = document.getElementById('todoList');
+      const emptyState = document.getElementById('emptyState');
+      const doneCount = document.getElementById('doneCount');
+      const pendingCount = document.getElementById('pendingCount');
+      const totalCount = document.getElementById('totalCount');
+      const tabs = document.querySelectorAll('.tab');
+
+      function saveTodos() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+      }
+
+      function updateCounts() {
+        const done = todos.filter((todo) => todo.completed).length;
+        const pending = todos.filter((todo) => !todo.completed).length;
+        doneCount.textContent = done;
+        pendingCount.textContent = pending;
+        totalCount.textContent = todos.length;
+      }
+
+      function renderTodos() {
+        const filtered = todos.filter((todo) => {
+          if (currentFilter === 'active') return !todo.completed;
+          if (currentFilter === 'completed') return todo.completed;
+          return true;
+        });
+
+        todoList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyState.classList.add('show');
+        } else {
+          emptyState.classList.remove('show');
+
+          filtered.forEach((todo) => {
+            const li = document.createElement('li');
+            li.className = `todo-item${todo.completed ? ' completed' : ''}`;
+            li.dataset.id = todo.id;
+
+            li.innerHTML = `
+              <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''} aria-label="Mark complete" />
+              <span class="todo-text">${escapeHTML(todo.text)}</span>
+              <div class="todo-actions">
+                <button class="action-btn edit-btn" type="button" title="Edit task"><i class="fa-solid fa-pencil"></i></button>
+                <button class="action-btn delete-btn" type="button" title="Delete task"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            `;
+
+            const checkbox = li.querySelector('.todo-checkbox');
+            const editBtn = li.querySelector('.edit-btn');
+            const deleteBtn = li.querySelector('.delete-btn');
+            const textSpan = li.querySelector('.todo-text');
+
+            checkbox.addEventListener('change', () => {
+              todo.completed = !todo.completed;
+              saveTodos();
+              renderTodos();
+            });
+
+            deleteBtn.addEventListener('click', () => {
+              todos = todos.filter((item) => item.id !== todo.id);
+              saveTodos();
+              renderTodos();
+            });
+
+            editBtn.addEventListener('click', () => {
+              const input = document.createElement('input');
+              input.type = 'text';
+              input.className = 'todo-text todo-edit-input';
+              input.value = todo.text;
+              textSpan.replaceWith(input);
+              input.focus();
+              input.setSelectionRange(0, input.value.length);
+
+              function finishEdit() {
+                const newText = input.value.trim();
+                if (newText) {
+                  todo.text = newText;
+                  saveTodos();
+                }
+                renderTodos();
+              }
+
+              input.addEventListener('blur', finishEdit, { once: true });
+              input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  finishEdit();
+                }
+                if (event.key === 'Escape') {
+                  renderTodos();
+                }
+              });
+            });
+
+            todoList.appendChild(li);
+          });
+        }
+
+        updateCounts();
+      }
+
+      function addTodo() {
+        const text = todoInput.value.trim();
+        if (!text) {
+          todoInput.focus();
+          return;
+        }
+
+        todos.unshift({
+          id: Date.now().toString(),
+          text,
+          completed: false,
+        });
+
+        todoInput.value = '';
+        saveTodos();
+        renderTodos();
+      }
+
+      function escapeHTML(value) {
+        return value
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      addBtn.addEventListener('click', addTodo);
+      todoInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          addTodo();
+        }
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((button) => button.classList.remove('active'));
+          tab.classList.add('active');
+          currentFilter = tab.dataset.filter;
+          renderTodos();
+        });
+      });
+
+      renderTodos();
+    </script>
   </body>
 </html>
