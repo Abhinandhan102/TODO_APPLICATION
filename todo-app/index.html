@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoIt — Todo App</title>
+    <link rel="stylesheet" href="src/styles/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  </head>
+  <body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+
+        <!-- PROFESSIONAL LOGO -->
+        <a class="nav-brand" href="#">
+          <div class="logo-mark">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+              <path d="M10 18.5L15.5 24L26 13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="11" r="3" fill="#4cde9a" opacity="0.9"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7c6dfa"/>
+                  <stop offset="100%" stop-color="#5546d6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">Do<span class="logo-accent">It</span></span>
+            <span class="logo-tagline">Task Manager</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#" class="nav-link active"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Progress</span></a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-bookmark"></i><span>Saved</span></a></li>
+          <li><a href="#" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        </ul>
+
+        <!-- Nav Right -->
+        <div class="nav-right">
+          <button class="nav-icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <button class="nav-icon-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="nav-avatar" title="Profile">
+            <span>A</span>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="mobile-link active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#" class="mobile-link"><i class="fa-solid fa-chart-line"></i> Progress</a>
+        <a href="#" class="mobile-link"><i class="fa-solid fa-bookmark"></i> Saved</a>
+        <a href="#" class="mobile-link"><i class="fa-solid fa-gear"></i> Settings</a>
+      </div>
+    </nav>
+
+    <!-- ========== PAGE CONTENT ========== -->
+    <div class="page-body">
+      <div class="app-wrapper">
+
+        <header class="app-header">
+          <div class="header-inner">
+            <h1 class="header-title">My Tasks</h1>
+            <p class="header-sub">Stay focused. Get things done.</p>
+          </div>
+        </header>
+
+        <main class="main-card">
+
+          <section class="form-section">
+            <h2 class="section-title">Add a Task</h2>
+            <div class="form-row">
+              <div class="input-wrapper">
+                <i class="fa-solid fa-pen-to-square input-icon"></i>
+                <input type="text" id="todoInput" class="todo-input" placeholder="What needs to be done?" autocomplete="off"/>
+              </div>
+              <button class="add-btn" id="addBtn">
+                <i class="fa-solid fa-plus"></i><span>Add</span>
+              </button>
+            </div>
+            <p class="input-hint">Press <kbd>Enter</kbd> or click Add</p>
+          </section>
+
+          <div class="divider"></div>
+
+          <div class="stats-bar">
+            <span class="stat"><i class="fa-solid fa-circle-check"></i> <span id="doneCount">0</span> Done</span>
+            <span class="stat"><i class="fa-solid fa-hourglass-half"></i> <span id="pendingCount">0</span> Pending</span>
+            <span class="stat"><i class="fa-solid fa-layer-group"></i> <span id="totalCount">0</span> Total</span>
+          </div>
+
+          <div class="filter-tabs">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="active">Active</button>
+            <button class="tab" data-filter="completed">Completed</button>
+          </div>
+
+          <section class="list-section">
+            <ul class="todo-list" id="todoList"></ul>
+            <div class="empty-state" id="emptyState">
+              <i class="fa-solid fa-mug-hot"></i>
+              <p>Nothing here yet — add your first task!</p>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+
+      <!-- Top wave decoration -->
+      <div class="footer-wave">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#13131c"/>
+        </svg>
+      </div>
+
+      <div class="footer-inner">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-brand-col">
+            <div class="footer-logo">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="10" fill="url(#footerLogoGrad)"/>
+                <path d="M10 18.5L15.5 24L26 13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="26" cy="11" r="3" fill="#4cde9a" opacity="0.9"/>
+                <defs>
+                  <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7c6dfa"/>
+                    <stop offset="100%" stop-color="#5546d6"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="footer-logo-name">Do<span class="logo-accent">It</span></span>
+            </div>
+            <p class="footer-desc">A clean, fast, and beautiful task manager. Organize your day and crush your goals — one task at a time.</p>
+            <div class="footer-socials">
+              <a href="#" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="social-btn" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- App Links -->
+          <div class="footer-col">
+            <h4 class="footer-heading"><i class="fa-solid fa-grid-2"></i> App</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+              <li><a href="#"><i class="fa-solid fa-chart-line"></i> Progress</a></li>
+              <li><a href="#"><i class="fa-solid fa-bookmark"></i> Saved Tasks</a></li>
+              <li><a href="#"><i class="fa-solid fa-tag"></i> Categories</a></li>
+            </ul>
+          </div>
+
+          <!-- Support Links -->
+          <div class="footer-col">
+            <h4 class="footer-heading"><i class="fa-solid fa-life-ring"></i> Support</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fa-solid fa-circle-question"></i> Help Center</a></li>
+              <li><a href="#"><i class="fa-solid fa-bug"></i> Report a Bug</a></li>
+              <li><a href="#"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
+              <li><a href="#"><i class="fa-solid fa-comments"></i> Community</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal Links -->
+          <div class="footer-col">
+            <h4 class="footer-heading"><i class="fa-solid fa-scale-balanced"></i> Legal</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+              <li><a href="#"><i class="fa-solid fa-file-lines"></i> Terms of Use</a></li>
+              <li><a href="#"><i class="fa-solid fa-cookie"></i> Cookie Policy</a></li>
+            </ul>
+            <div class="footer-badge">
+              <i class="fa-solid fa-lock"></i> Secured & Private
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2025 <strong>DoIt</strong>. All rights reserved. Built with <i class="fa-solid fa-heart footer-heart"></i> · Week 5 Grand Test</p>
+          <div class="footer-stack">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>

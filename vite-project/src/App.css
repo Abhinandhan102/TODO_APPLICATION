@@ -1,0 +1,143 @@
+.App {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, rgba(99, 110, 255, 0.18), transparent 35%),
+    linear-gradient(180deg, #f8f9ff 0%, #e5e7ff 100%);
+}
+
+#center {
+  width: min(940px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero img {
+  max-width: 100%;
+  display: block;
+}
+
+.base {
+  width: 170px;
+}
+
+.framework,
+.vite {
+  width: 72px;
+  height: auto;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin: 0 0 1rem;
+  color: #111827;
+}
+
+p {
+  font-size: 1.05rem;
+  color: #4b5563;
+}
+
+code {
+  background: #f3f4f6;
+  color: #111827;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.counter {
+  margin: 2rem auto 0;
+  padding: 0.95rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #3730a3;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 18px 45px rgba(59, 130, 246, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.counter:hover {
+  transform: translateY(-2px);
+  background: #312e81;
+}
+
+#next-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+#next-steps .icon {
+  width: 2rem;
+  height: 2rem;
+  color: #4338ca;
+}
+
+#next-steps h2 {
+  margin: 0.5rem 0 0.5rem;
+  color: #111827;
+}
+
+#next-steps p {
+  margin: 0;
+  color: #6b7280;
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#next-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #4338ca;
+  text-decoration: none;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: #eef2ff;
+  transition: background 0.2s ease;
+}
+
+#next-steps a:hover {
+  background: #e0e7ff;
+}
+
+.button-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.ticks {
+  height: 1px;
+  margin: 3rem auto;
+  width: 90%;
+  background: linear-gradient(90deg, transparent, #c7d2fe, transparent);
+}
+
+#spacer {
+  margin-top: 2rem;
+}
